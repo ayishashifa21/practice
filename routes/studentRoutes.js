@@ -7,12 +7,17 @@ const router = express.Router();
 
 const file_path = path.join(__dirname, '../data/students.json');
 
-function readStudents(){
-    if(!fs.existsSync(file_path)){
-        fs.mkdirSync(path.dirname(file_path), { recursive: true });
-        fs.writeFileSync(file_path, '[]');
+function readStudents() {
+  try {
+    if (!fs.existsSync(file_path)) {
+      fs.writeFileSync(file_path, "[]", "utf8");
     }
-    return JSON.parse(fs.readFileSync(file_path, 'utf-8') || '[]');
+    const raw = fs.readFileSync(file_path, "utf8");
+    return JSON.parse(raw || "[]");
+  } catch (err) {
+    console.error(err);
+    return [];
+  }
 }
 
 function writeStudents(list){
