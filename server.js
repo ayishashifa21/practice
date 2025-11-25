@@ -7,6 +7,11 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+app.get('/', (req, res) => {
+    res.send('Student Management API is running');
+})
+
 app.use( '/' , studentRoutes);
 
 app.listen(PORT, () => {
