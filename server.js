@@ -9,8 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
-    const data = readStudents();
-    res.json(data);
+    res.send('Welcome to the Student Management API');
 })
 
 app.use( '/' , studentRoutes);
