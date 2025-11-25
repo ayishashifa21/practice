@@ -9,7 +9,8 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
-    res.send('Student Management API is running');
+    const data = readStudents();
+    res.json(data);
 })
 
 app.use( '/' , studentRoutes);
